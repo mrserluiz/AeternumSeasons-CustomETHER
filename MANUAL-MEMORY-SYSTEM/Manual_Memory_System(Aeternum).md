@@ -6,6 +6,18 @@
 ====================================================================
 [0]UPDATE
 ====================================================================
+UPDATE > 15/12/26 - M001K
+
+SESSÃO: K-20261215-aeternum-crop-bridge
+OBJETIVO: integrar a aparência de culturas Aeternum ao GoldenPot Maestro e CraftEngine, sem duplicar a lógica agrícola.
+AUTORIA: usuário propôs vincular sementes, crescimento e remoção a um suporte visual e decidiu transferir a solução ao GoldenPot/CraftEngine; assistente propôs arquitetura e critérios de sincronização. Aeternum e CraftEngine são projetos de terceiros.
+EVIDÊNCIA HISTÓRICA: memória Aeternum 4.5/Paper 26.2 registra culturas renderizadas por minecraft:tripwire e assets/minecraft/blockstates/tripwire.json, modelos tomato_stage_0–3 e onion_stage_0–3, block/cross; sementes beetroot_seeds + CMD 2301 e wheat_seeds + CMD 2302. Classes CropGrowthService, SeasonalCropGrowthListener e SeasonalCropConfig identificadas anteriormente; controlador exato de culturas customizadas, identidade persistida e eventos/API ainda não confirmados. Não confundir CMD de item com estado de bloco. Não houve novo teste, inspeção de JAR ou implementação nesta sessão.
+DECISÃO: Aeternum permanece fonte de verdade para plantio, crescimento, estações, colheita e drops; GoldenPot coordena integração como módulo interno, priorizando CraftEngine para modelos/blocos e usando suporte de armadura invisível somente como fallback se necessário e validado. Não criar segundo relógio de crescimento, consumir sementes duas vezes ou duplicar drops. Não modificar JAR original nem criar plugin independente por padrão. A proposta histórica de alterar portais diretamente fica superada como direção desta integração; não alterar portais neste trabalho.
+REQUISITOS PROPOSTOS: identificar cultura por ID confiável e posição mundo/XYZ; criar visual somente após plantio confirmado; sincronizar estágio com estado real; remover visual na remoção real, manter/atualizar se colheita preservar planta; reconciliar em carregamento de chunk/restart/reload, evitar duplicatas e órfãos, respeitar proteções, impedir obtenção do item visual, preservar interação e hitbox originais. Ocultar modelo original somente após substituição visual validada. Evitar colisão de estados tripwire, CMD e mappings; preservar packs cumulativos Java/Bedrock e testar ambos. Fallback interno GoldenPotGen apenas após auditoria/reconstrução limpa, conforme M002C; não usar binário experimental inseguro.
+PRÓXIMO PASSO: inspecionar código atual GoldenPot, versão instalada do Aeternum e API/config do CraftEngine; mapear controlador de tripwire e estados por cultura; avaliar substituição visual direta via resource pack/CraftEngine sem alterar bloco autoritativo. Prova de conceito com tomate: plantio válido/inválido, todos os estágios, colheita, quebra, restart, unload/reload, Java e Bedrock. Se necessário testar Armor Stand com vínculo persistente e limpeza. Nenhuma compatibilidade integral comprovada.
+VÍNCULOS: https://github.com/mrserluiz/AeternumSeasons-CustomETHER/blob/main/MANUAL-MEMORY-SYSTEM/Manual_Memory_System%28Aeternum%29.md ; https://github.com/mrserluiz/MANUAL-MEMORY-SYSTEM/blob/main/memories/Golden_Pot_Poject.md
+<END UPDATE>
+
 UPDATE > 23/08/26 - 14:57 - M001J
 
 UPDATE > 23/08/2026 - AETERNUM_PORTALS_DIMENSIONS_V01
