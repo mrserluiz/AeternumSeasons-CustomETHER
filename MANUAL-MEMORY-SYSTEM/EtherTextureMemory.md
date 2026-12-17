@@ -6,6 +6,18 @@ UPDATE > 00/00/00 - 00:00 - M000A
 <END UPDATE>
 =============================
 
+## Guia consolidado
+
+[Texturas personalizadas em Java e Bedrock via Geyser](EtherTexture-Guia-Java-Bedrock.md)
+
+UPDATE > 17/12/26 - M000B
+
+SESSÃO: K-20261217-ethertexture-java-bedrock
+
+Consolidação do fluxo EtherTexture com Golden Pot, Terra2, Zio e Fauna. O guia registra a mesclagem incremental de packs e mappings, casos observados e testes necessários. Foram conferidas as memórias publicadas e a documentação oficial. Próximo teste em servidor: validar pack e mappings em conjunto com um item legado, um CraftEngine novo, Topaz equipado e uma plantação, nos dois clientes.
+
+<END UPDATE>
+
 # UPDATE — EtherTexture + CraftEngine + Rainbow + Geyser
 
 **Data:** 29/08/2026
