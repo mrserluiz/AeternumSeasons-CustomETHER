@@ -10,6 +10,35 @@ UPDATE > 00/00/00 - 00:00 - M000A
 
 [Texturas personalizadas em Java e Bedrock via Geyser](EtherTexture-Guia-Java-Bedrock.md)
 
+## GoldenPot / EtherTexture — Sofás do CraftEngine e Pebble
+
+UPDATE > 23/12/26 - CE-V2-V3
+
+**Retomar na etapa 2.** Sergio opera o painel da EnxadaHost. Guiar um passo por vez e aguardar o print. Pedir primeiro a localização de `sofa.png` em `plugins/CraftEngine/resources/default/resourcepack/assets/minecraft/textures/item/custom/`. Esse caminho no servidor ainda precisa ser confirmado. No pacote Java foi confirmado `assets/minecraft/textures/item/custom/sofa.png`. Se a pasta divergir, consultar os modelos referenciados em `plugins/CraftEngine/resources/default/configuration/blocks/sofa.yml`.
+
+### Estado confirmado
+
+EtherCraft, Paper 26.3, CraftEngine, Geyser-Spigot com extensão CraftEngine e Floodgate. O pacote do servidor é obrigatório. Nenhuma troca do PNG ou regeneração no servidor foi confirmada nesta etapa.
+
+- O usuário instalou a V2 TEST. A cópia baixada `craftengine(1).cedata` passou no teste de integridade e coincide byte a byte com o arquivo de `EtherCraft-Bedrock-V2-TEST.zip`. SHA-256 `5ffcdbaa34518d8a4abc863715e6443b9c6b107e67d125c4838fdd7a086af3f7`. Essa comparação cobre apenas o cedata.
+- Antes da correção, `default:sleeper_sofa` aparecia como meia cama branca no Bedrock. O modelo verde sem encosto apareceu corretamente em teste anterior. Manter a base funcional e conferir geometria e materiais. A cor dinâmica ainda precisa de teste.
+- A V2 inclui três variantes de Pebble ligadas a estados Java de tripwire, o pacote complementar `EtherCraft-Pebble-V2.mcpack` e a remoção de oito conflitos em `geyser_item_mappings.json`. Falta validar o conjunto no jogo.
+- Sergio neutralizou o estofado no Paint.NET. Usar o PNG original 64 × 64 do computador dele, preservando transparência, sombras e pés de madeira. No Java local, o teste visual mostrou rosa cerejeira, rosa lã, verde clássico, verde claro e branco. O tingimento usa `minecraft:dyed_color`. Antes da edição, os rosas tendiam a bege ou roxo.
+
+### Integração V3
+
+1. Baixar o PNG original do servidor antes de substituí-lo. Preservar também os arquivos ativos de `plugins/Geyser-Spigot/` em `extensions/craftengine/data/craftengine.cedata`, `custom_mappings/geyser_item_mappings.json` e `packs/EtherCraft-Pebble-V2.mcpack` fora das pastas carregadas. O backup do cedata já foi verificado.
+2. Substituir apenas a textura de origem. Conferir como esse servidor gera e distribui o pacote Java antes de executar reload. Validar o pacote obrigatório com o pacote local desativado e testar colocação, tingimento e reconexão.
+3. Obter o cedata recém-gerado e comparar `client.mcpack`, `craftengine/blocks.json` e metadados de integridade com a V2. A regeneração pode sobrescrever correções. Restaurar o cedata antigo inteiro pode apagar a nova textura. Reaplicar seletivamente os ajustes e conferir os IDs numéricos dos estados atuais da Pebble.
+4. Investigar se o verde está fixo no material do sleeper ou se acompanha o tingimento. Preservar os demais packs, inclusive EtherTexture e Terra2. Preparar `EtherCraft-Bedrock-V3-TEST.zip` após a comparação.
+5. Comparar Java e Bedrock sob a mesma iluminação para `default:sofa`, `default:sofa_inner` e `default:sleeper_sofa`, nas cinco cores. Verificar mundo, inventário, mão, drop, reconexão e recarga do chunk. Repetir para os três tamanhos de Pebble. Conferir arco e ícones de madeira invisíveis. Registrar resultados antes de declarar a V3 validada.
+
+### Depois dos sofás
+
+Retomar pinturas. No Bedrock uma pintura ficou invisível até ser recolocada e exibiu arte vanilla. A conversão e os mappings manuais continuam sem validação. Investigar um modelo CraftEngine por dimensão com frente variável, fundo e madeira compartilhados.
+
+<END UPDATE>
+
 UPDATE > 17/12/26 - M000B
 
 SESSÃO: K-20261217-ethertexture-java-bedrock
